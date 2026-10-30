@@ -16,6 +16,7 @@ This document contains the help content for the `scripts` command-line program.
 * [`scripts fetch-idl`↴](#scripts-fetch-idl)
 * [`scripts transfer-sol`↴](#scripts-transfer-sol)
 * [`scripts wrap-sol`↴](#scripts-wrap-sol)
+* [`scripts bench`↴](#scripts-bench)
 
 ## `scripts`
 
@@ -38,6 +39,7 @@ Run a command with `cargo run -- <COMMAND>`. Options can also be set with enviro
 * `fetch-idl` — Fetch the onchain Anchor IDL of a program
 * `transfer-sol` — Transfer SOL with a memo and priority fee
 * `wrap-sol` — Wrap SOL into the signer's WSOL associated token account
+* `bench` — Wrap then unwrap 0.01 SOL (WSOL) and time how long each takes to be finalized
 
 
 
@@ -198,6 +200,24 @@ Wrap SOL into the signer's WSOL associated token account
 * `--amount <AMOUNT>` — Amount of SOL to wrap, in lamports
 
   Default value: `1000000000`
+
+
+
+## `scripts bench`
+
+Wrap then unwrap 0.01 SOL (WSOL) and time how long each takes to be finalized
+
+**Usage:** `scripts bench [OPTIONS] --rpc-url <RPC_URL> --signer-keypair <KEYPAIR> --ws-url <WS_URL>`
+
+###### **Options:**
+
+* `--rpc-url <RPC_URL>` — Solana RPC endpoint, e.g. https://api.mainnet-beta.solana.com
+* `--signer-keypair <KEYPAIR>` — Base58 encoded keypair that signs and pays for the transaction
+* `--amount <AMOUNT>` — Amount of SOL to wrap, in lamports
+
+  Default value: `5000000`
+* `--skip-preflight` — Skip the RPC node's preflight simulation, which otherwise counts towards the timings
+* `--ws-url <WS_URL>` — Solana websocket endpoint, e.g. wss://api.mainnet-beta.solana.com. Commitment levels are timed from signatureSubscribe notifications
 
 
 

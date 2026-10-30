@@ -5,22 +5,23 @@ edition = "2024"
 
 [dependencies]
 anyhow = "1.0.104"
-async-recursion = "1.1.1"
+async-recursion = "1.2.0"
 chrono = "0.4.45"
-clap = { version = "4.6.6", features = ["derive", "env"] }
+clap = { version = "4.6.7", features = ["derive", "env"] }
 clap-markdown = "0.1.5"
 flate2 = "1.1.10"
 futures-util = "0.3.34"
-serde_json = "1.0.151"
-solana-account-decoder = "4.2.2"
-solana-client = "4.2.2"
-solana-compute-budget-interface = "3.0.0"
-solana-sdk = "4.0.1"
-solana-system-interface = { version = "3.2.0", features = ["bincode"] }
+serde_json = "1.0.154"
+solana-account-decoder = "4.4.0"
+solana-client = "4.4.0"
+solana-commitment-config = "3.1.1"
+solana-compute-budget-interface = "3.1.0"
+solana-sdk = "5.0.0"
+solana-system-interface = { version = "3.3.0", features = ["bincode"] }
 spl-associated-token-account-interface = "2.0.0"
 spl-memo-interface = "2.1.0"
-spl-token-2022-interface = "3.1.1"
+spl-token-2022-interface = "4.0.0"
 spl-token-interface = "3.0.0"
 spl-token-metadata-interface = "1.0.1"
-tokio = "1.53.1"
+tokio = "1.54.1"
 url = "2.5.8"

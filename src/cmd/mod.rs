@@ -4,6 +4,7 @@ use solana_sdk::signer::keypair::Keypair;
 use std::sync::Arc;
 
 pub mod associated_token_balance;
+pub mod bench;
 pub mod create_spl;
 pub mod creation_date;
 pub mod fetch_idl;

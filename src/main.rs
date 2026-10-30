@@ -37,6 +37,8 @@ enum Command {
     TransferSol(cmd::transfer_sol::Args),
     /// Wrap SOL into the signer's WSOL associated token account
     WrapSol(cmd::wrap_sol::Args),
+    /// Wrap then unwrap 0.01 SOL (WSOL) and time how long each takes to be finalized
+    Bench(cmd::bench::Args),
     /// Print this CLI's help as Markdown, used to generate README.md
     #[command(hide = true)]
     MarkdownHelp,
@@ -56,6 +58,7 @@ async fn main() -> anyhow::Result<()> {
         Command::FetchIdl(args) => args.run().await,
         Command::TransferSol(args) => args.run().await,
         Command::WrapSol(args) => args.run().await,
+        Command::Bench(args) => args.run().await,
         Command::MarkdownHelp => {
             let options = clap_markdown::MarkdownOptions::new()
                 .title("Solana Scripts".to_string())
